@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С годовщиной!</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+h1 { font-size: 3em; margin-bottom: 20px; }
+p { font-size: 1.5em; }
+
+.heart {
+  color: red;
+  font-size: 3em;
+  display: inline-block;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+/* Конфетти */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-10px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Кнопка */
+button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff5c5c;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+button:hover { transform: scale(1.1); }
+
+/* Картинка */
+#surpriseImg {
+  max-width: 400px;
+  margin-top: 30px;
+  border-radius: 20px;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<h1>С нашей годовщиной, <span class="heart">❤️</span></h1>
+<p>Ты делаешь мою жизнь ярче каждый день.</p>
+<p>Люблю тебя бесконечно!</p>
+
+<button id="playButton">Открыть сюрприз 🎵</button>
+<img id="surpriseImg" src="img/romantic.jpg" alt="Любовь">
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+// Генерируем конфетти
+for (let i = 0; i < 50; i++) {
+  let c = document.createElement('div');
+  c.className = 'confetti';
+  c.style.left = Math.random() * window.innerWidth + 'px';
+  c.style.background = ⁠ hsl(${Math.random()*360}, 70%, 60%) ⁠;
+  c.style.width = c.style.height = (Math.random()*10 + 5) + 'px';
+  c.style.animationDuration = (Math.random()*3 + 2) + 's';
+  document.body.appendChild(c);
+}
+
+// Кнопка запускает музыку и показывает картинку
+const music = document.getElementById('music');
+const btn = document.getElementById('playButton');
+const img = document.getElementById('surpriseImg');
+
+btn.addEventListener('click', function() {
+  music.play().catch(function() {
+    alert("Нажми ещё раз, чтобы включить музыку");
+  });
+  img.style.display = 'block';
+  btn.style.display = 'none';
+});
+</script>
+</body>
+</html>
